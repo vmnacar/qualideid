@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+# Virtual environments
+.venv/
+venv/
+env/
+# Test and coverage
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# VeriQuote generated reports (examples write here)
+examples/out/
+*.report.html

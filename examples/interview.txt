@@ -1,0 +1,4 @@
+INTERVIEWER: Could you introduce yourself?
+P: My name is Sarah Johnson. I am a nurse. You can reach me at sarah.johnson@example.com or 555-123-4567.
+I work at Springfield General Hospital and I live in Berlin. My colleague Michael Brown joined in 2019.
+INTERVIEWER: Thank you, Sarah Johnson.
