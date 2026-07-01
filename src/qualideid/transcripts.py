@@ -64,7 +64,13 @@ class DocxDoc(TranscriptDoc):
     def load(cls, path: Path) -> "DocxDoc":
         import docx
 
-        return cls(docx.Document(str(path)))
+        # python-docx raises PackageNotFoundError (and other errors) on a file
+        # that is not a valid .docx. Convert any failure into a ValueError so the
+        # caller reports it as a skipped file instead of crashing.
+        try:
+            return cls(docx.Document(str(path)))
+        except Exception as exc:  # noqa: BLE001 - untrusted file, any failure means bad input
+            raise ValueError(f"not a valid .docx file ({path.name}): {exc}") from exc
 
     @property
     def text(self) -> str:

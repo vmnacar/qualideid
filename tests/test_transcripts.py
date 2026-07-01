@@ -65,3 +65,12 @@ def test_unsupported_format(tmp_path):
     bad.write_text("data", encoding="utf-8")
     with pytest.raises(ValueError):
         load_transcript(bad)
+
+
+def test_corrupt_docx_raises_valueerror(tmp_path):
+    # A .docx name with garbage content must raise a handled ValueError, not a
+    # raw python-docx PackageNotFoundError.
+    bad = tmp_path / "broken.docx"
+    bad.write_bytes(b"this is not a valid docx package")
+    with pytest.raises(ValueError):
+        load_transcript(bad)
